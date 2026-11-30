@@ -15,6 +15,11 @@ export function normalizeVignette(input: Partial<Vignette>): Vignette {
     coverImage: input.coverImage || "/images/cover-graduation.jpg",
     coverPosition: input.coverPosition || "center 50%",
     audioUrl: input.audioUrl,
+    lastBellDate: input.lastBellDate?.trim() || "25-may",
+    reunion:
+      input.reunion?.date && !Number.isNaN(Date.parse(input.reunion.date))
+        ? input.reunion
+        : undefined,
     letter: input.letter?.text ? input.letter : undefined,
     graduates: (input.graduates ?? []).filter((p) => p?.name?.trim()),
     teachers: (input.teachers ?? []).filter((p) => p?.name?.trim()),

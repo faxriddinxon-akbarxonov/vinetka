@@ -1,10 +1,12 @@
 "use client";
 
 import { motion, useScroll } from "framer-motion";
-import { Pause, Play } from "lucide-react";
+import { BookOpen, Music2, Pause, Volume2, VolumeX } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ShareButton } from "@/components/ui/ShareButton";
+import { useSoundEnabled } from "@/lib/experience";
+import { play, sound } from "@/lib/sound";
 import type { Vignette } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +14,7 @@ export function VignetteBar({ v }: { v: Vignette }) {
   const [scrolled, setScrolled] = useState(false);
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const soundOn = useSoundEnabled();
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
@@ -26,6 +29,7 @@ export function VignetteBar({ v }: { v: Vignette }) {
     if (!el) return;
     try {
       if (el.paused) {
+        el.volume = 0.6;
         await el.play();
         setPlaying(true);
       } else {
@@ -37,12 +41,17 @@ export function VignetteBar({ v }: { v: Vignette }) {
     }
   };
 
+  const toggleSound = () => {
+    sound.setEnabled(!soundOn);
+    if (!soundOn) window.setTimeout(() => play("click", 0.6), 30);
+  };
+
+  const iconBtn =
+    "grid size-9 place-items-center rounded-full border transition-colors hover:bg-[var(--v-accent)] hover:text-[var(--v-bg)]";
+
   return (
     <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-all duration-500",
-        scrolled ? "backdrop-blur-xl" : "bg-transparent",
-      )}
+      className={cn("fixed inset-x-0 top-0 z-40 transition-all duration-500", scrolled ? "backdrop-blur-xl" : "bg-transparent")}
       style={
         scrolled
           ? {
@@ -53,18 +62,18 @@ export function VignetteBar({ v }: { v: Vignette }) {
       }
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/"
             aria-label="Vinetka bosh sahifasi"
-            className="grid size-8 place-items-center rounded-full border text-[13px] transition-opacity hover:opacity-70"
+            className="grid size-9 shrink-0 place-items-center rounded-full border text-[13px] transition-opacity hover:opacity-70"
             style={{ borderColor: "var(--v-line)", color: "var(--v-accent)" }}
           >
             <span className="font-serif">V</span>
           </Link>
           <span
             className={cn(
-              "font-serif text-[13px] tracking-wide transition-all duration-500",
+              "truncate font-serif text-[14px] tracking-wide transition-all duration-500",
               scrolled ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0",
             )}
             style={{ color: "var(--v-ink)" }}
@@ -73,31 +82,46 @@ export function VignetteBar({ v }: { v: Vignette }) {
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2" style={{ color: "var(--v-ink)" }}>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("vinetka:toc"))}
+            aria-label="Mundarija"
+            title="Mundarija"
+            className={iconBtn}
+            style={{ borderColor: "var(--v-line)" }}
+          >
+            <BookOpen className="size-4" />
+          </button>
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-pressed={soundOn}
+            aria-label={soundOn ? "Ovozni o‘chirish" : "Ovozni yoqish"}
+            title={soundOn ? "Ovozni o‘chirish" : "Ovozni yoqish"}
+            className={iconBtn}
+            style={{ borderColor: "var(--v-line)" }}
+          >
+            {soundOn ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
+          </button>
           {v.audioUrl && (
             <>
               <audio ref={audioRef} src={v.audioUrl} loop preload="none" />
               <button
                 onClick={toggleAudio}
                 aria-label={playing ? "Musiqani to‘xtatish" : "Musiqani yoqish"}
-                className="grid size-8 place-items-center rounded-full border transition-colors"
+                className={iconBtn}
                 style={{ borderColor: "var(--v-line)", color: "var(--v-accent)" }}
               >
-                {playing ? <Pause className="size-3" /> : <Play className="size-3" />}
+                {playing ? <Pause className="size-3.5" /> : <Music2 className="size-3.5" />}
               </button>
             </>
           )}
-
           <ShareButton
             title={`${v.className} · ${v.graduationYear}`}
             text={v.motto}
-            className={cn(
-              "px-3 py-2",
-              scrolled
-                ? "border-transparent"
-                : "border-white/30 text-white/85 hover:border-white/60 hover:text-white",
-            )}
-            style={scrolled ? { color: "var(--v-ink)" } : undefined}
+            className="hidden px-3 py-2 sm:inline-flex"
+            style={{ borderColor: "var(--v-line)", color: "var(--v-ink)" }}
             label="Ulashish"
           />
         </div>

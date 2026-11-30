@@ -1,21 +1,33 @@
 "use client";
 
 import { useEffect } from "react";
-import { themeStyle } from "@/lib/themes";
+import { THEMES, themeStyle } from "@/lib/themes";
 import type { Vignette } from "@/lib/types";
-import { AlbumIntro } from "./AlbumIntro";
-import { Closing } from "./Closing";
-import { Cover } from "./Cover";
-import { Graduates } from "./Graduates";
+import { Album } from "./Album";
+import { Atmosphere } from "./Atmosphere";
+import { BellGate } from "./BellGate";
+import { ChapterNav } from "./ChapterNav";
+import { Chalkboard } from "./Chalkboard";
+import { ClassDesk } from "./ClassDesk";
+import { Darkroom } from "./Darkroom";
+import { Finale } from "./Finale";
 import { Guestbook } from "./Guestbook";
-import { Letter } from "./Letter";
-import { Memories } from "./Memories";
+import { Reunion } from "./Reunion";
+import { SealedLetter } from "./SealedLetter";
+import { SmoothScroll } from "./SmoothScroll";
 import { Teachers } from "./Teachers";
 import { Timeline } from "./Timeline";
 import { VignetteBar } from "./VignetteBar";
+import { VinetkaSheet } from "./VinetkaSheet";
 
+/**
+ * The vignette is told in chapters, like the album it imitates:
+ *  Qo‘ng‘iroq → Doska → Albom → Xat → Sinf stoli → Ustozlar →
+ *  Qorong‘i xona → Yillar → Vinetka → Tilaklar → Uchrashuv → Final
+ */
 export function VignetteView({ v }: { v: Vignette }) {
   const style = themeStyle(v.theme);
+  const theme = THEMES[v.theme] ?? THEMES.oltin;
 
   useEffect(() => {
     const bg = (style as Record<string, string>)["--v-bg"];
@@ -27,19 +39,25 @@ export function VignetteView({ v }: { v: Vignette }) {
   }, [style]);
 
   return (
-    <div className="vignette min-h-screen" style={style}>
+    <div className="vignette min-h-screen overflow-x-clip" style={style}>
+      <SmoothScroll />
+      <BellGate v={v} />
+      <Atmosphere kind={theme.atmosphere} />
       <VignetteBar v={v} />
+      <ChapterNav />
       <div aria-hidden className="film-grain" />
-      <main>
-        <Cover v={v} />
-        <AlbumIntro v={v} />
-        <Letter v={v} />
-        <Graduates v={v} />
+      <main className="relative z-10">
+        <Chalkboard v={v} />
+        <Album v={v} />
+        <SealedLetter v={v} />
+        <ClassDesk v={v} />
         <Teachers v={v} />
-        <Memories v={v} />
+        <Darkroom v={v} />
         <Timeline v={v} />
+        <VinetkaSheet v={v} />
         <Guestbook v={v} />
-        <Closing v={v} />
+        <Reunion v={v} />
+        <Finale v={v} />
       </main>
     </div>
   );

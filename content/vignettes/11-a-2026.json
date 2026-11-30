@@ -9,6 +9,7 @@
   "coverImage": "/images/cover-graduation.jpg",
   "coverPosition": "center 45%",
   "audioUrl": "",
+  "lastBellDate": "25-may",
   "letter": {
     "title": "Aziz bolalarim,",
     "text": "Sizni birinchi sinfda ko‘rgan kunim hamon ko‘z oldimda. Qo‘llaringizda gul, ko‘zlaringizda qo‘rquv va hayrat bor edi. Oradan o‘n bir yil o‘tdi — endi men sizga orqamni o‘girib, kelajagingizga qarab ketishingizni kuzatyapman.\n\nBu sahifaga yig‘ilgan har bir rasm, har bir video — sizning eng qimmat boyligingiz. Vaqt o‘tadi, xotiralar xiralashadi. Shuning uchun ularni shu yerda, bir joyda saqlang. Yillar o‘tib bir kuni ochib ko‘rasiz va yana o‘n yetti yoshga qaytasiz.\n\nMen siz bilan faxrlanaman. Har doim.",
@@ -20,85 +21,170 @@
       "id": "g1",
       "name": "Dilnoza Karimova",
       "role": "Sinf sardori",
-      "quote": "Sinfni boshqarishni emas, tinglashni o‘rgandim."
+      "quote": "Sinfni boshqarishni emas, tinglashni o‘rgandim.",
+      "look": {
+        "hair": 3,
+        "skin": 1,
+        "hairColor": 0,
+        "outfit": 2
+      }
     },
     {
       "id": "g2",
       "name": "Jasur To‘xtayev",
       "role": "Kelajakda dasturchi",
-      "quote": "Birinchi kodimni informatika xonasida yozgandim."
+      "quote": "Birinchi kodimni informatika xonasida yozgandim.",
+      "look": {
+        "hair": 1,
+        "skin": 2,
+        "hairColor": 0,
+        "outfit": 0
+      }
     },
     {
       "id": "g3",
       "name": "Madina Yusupova",
       "role": "Kelajakda shifokor",
-      "quote": "Kimdir yordam so‘rasa, hech qachon indamay qolmayman."
+      "quote": "Kimdir yordam so‘rasa, hech qachon indamay qolmayman.",
+      "look": {
+        "hair": 2,
+        "skin": 0,
+        "hairColor": 1,
+        "outfit": 2,
+        "glasses": true
+      }
     },
     {
       "id": "g4",
       "name": "Bekzod Rahimov",
       "role": "Futbol jamoasi sardori",
-      "quote": "G‘alaba ham, mag‘lubiyat ham birga bo‘lgani uchun shirin."
+      "quote": "G‘alaba ham, mag‘lubiyat ham birga bo‘lgani uchun shirin.",
+      "look": {
+        "hair": 0,
+        "skin": 3,
+        "hairColor": 0,
+        "outfit": 0
+      }
     },
     {
       "id": "g5",
       "name": "Aziza Nabiyeva",
       "role": "Shoira",
-      "quote": "Birinchi she’rimni doskada o‘qigan kunimni unutmayman."
+      "quote": "Birinchi she’rimni doskada o‘qigan kunimni unutmayman.",
+      "look": {
+        "hair": 5,
+        "skin": 1,
+        "hairColor": 1,
+        "outfit": 2
+      }
     },
     {
       "id": "g6",
       "name": "Sardor Qodirov",
       "role": "Kelajakda muhandis",
-      "quote": "Buzilgan narsalarni tuzatishga bolalikdan qiziqardim."
+      "quote": "Buzilgan narsalarni tuzatishga bolalikdan qiziqardim.",
+      "look": {
+        "hair": 4,
+        "skin": 2,
+        "hairColor": 0,
+        "outfit": 1
+      }
     },
     {
       "id": "g7",
       "name": "Nodira Ismoilova",
       "role": "Rassom",
-      "quote": "Ranglar orqali gapirishni shu maktabda o‘rgandim."
+      "quote": "Ranglar orqali gapirishni shu maktabda o‘rgandim.",
+      "look": {
+        "hair": 3,
+        "skin": 2,
+        "hairColor": 1,
+        "outfit": 2
+      }
     },
     {
       "id": "g8",
       "name": "Temur Aliyev",
       "role": "Kelajakda uchuvchi",
-      "quote": "Har kuni tomga chiqib, osmonni kuzatardim."
+      "quote": "Har kuni tomga chiqib, osmonni kuzatardim.",
+      "look": {
+        "hair": 1,
+        "skin": 1,
+        "hairColor": 2,
+        "outfit": 1
+      }
     },
     {
       "id": "g9",
       "name": "Shahzoda Ergasheva",
       "role": "Xonanda",
-      "quote": "Oxirgi qo‘ng‘iroqda butun sinf qo‘shiq aytdi."
+      "quote": "Oxirgi qo‘ng‘iroqda butun sinf qo‘shiq aytdi.",
+      "look": {
+        "hair": 2,
+        "skin": 1,
+        "hairColor": 0,
+        "outfit": 2
+      }
     },
     {
       "id": "g10",
       "name": "Umid Sharipov",
       "role": "Kinorejissyor",
-      "quote": "Telefonimdagi eng qadimgi video — bizning sinf."
+      "quote": "Telefonimdagi eng qadimgi video — bizning sinf.",
+      "look": {
+        "hair": 0,
+        "skin": 2,
+        "hairColor": 1,
+        "outfit": 0,
+        "glasses": true
+      }
     },
     {
       "id": "g11",
       "name": "Kamola Sattorova",
       "role": "Tarjimon",
-      "quote": "Uch tilda gaplashish — dunyoga uchta eshik."
+      "quote": "Uch tilda gaplashish — dunyoga uchta eshik.",
+      "look": {
+        "hair": 2,
+        "skin": 0,
+        "hairColor": 1,
+        "outfit": 2
+      }
     },
     {
       "id": "g12",
       "name": "Aziz Mahmudov",
       "role": "Tadbirkor",
-      "quote": "Birinchi savdo — maktab bozoridagi koptoklar edi."
+      "quote": "Birinchi savdo — maktab bozoridagi koptoklar edi.",
+      "look": {
+        "hair": 1,
+        "skin": 1,
+        "hairColor": 0,
+        "outfit": 0
+      }
     },
     {
       "id": "g13",
       "name": "Malika Tursunova",
       "role": "Arxitektor",
-      "quote": "Maktab binosini chizganman, lekin hech qachon buzmayman."
+      "quote": "Maktab binosini chizganman, lekin hech qachon buzmayman.",
+      "look": {
+        "hair": 6,
+        "skin": 2,
+        "outfit": 2
+      }
     },
     {
       "id": "g14",
       "name": "Diyorbek Xolmatov",
       "role": "Jurnalist",
-      "quote": "Doim savol berardim. Endi javob izlayman."
+      "quote": "Doim savol berardim. Endi javob izlayman.",
+      "look": {
+        "hair": 4,
+        "skin": 3,
+        "hairColor": 0,
+        "outfit": 1
+      }
     }
   ],
   "teachers": [
@@ -107,28 +193,54 @@
       "name": "Zulfiya Ahmedova",
       "role": "Sinf rahbari · Ona tili va adabiyoti",
       "quote": "Sizni birinchi sinfda ko‘rgan kunim hamon ko‘z oldimda.",
-      "photo": ""
+      "photo": "",
+      "look": {
+        "hair": 5,
+        "skin": 1,
+        "hairColor": 1,
+        "outfit": 2,
+        "glasses": true
+      }
     },
     {
       "id": "t1",
       "name": "Ravshan Ergashev",
       "role": "Matematika o‘qituvchisi",
       "quote": "Har bir tenglamaning yechimi bor — siz ham istisno emassiz.",
-      "photo": ""
+      "photo": "",
+      "look": {
+        "hair": 1,
+        "skin": 2,
+        "hairColor": 2,
+        "outfit": 0
+      }
     },
     {
       "id": "t2",
       "name": "Nilufar Sodiqova",
       "role": "Ingliz tili o‘qituvchisi",
       "quote": "Til o‘rganish — boshqa odam bo‘lish emas, kattaroq odam bo‘lish.",
-      "photo": ""
+      "photo": "",
+      "look": {
+        "hair": 2,
+        "skin": 0,
+        "hairColor": 1,
+        "outfit": 2
+      }
     },
     {
       "id": "t3",
       "name": "Anvar Qosimov",
       "role": "Tarix o‘qituvchisi",
       "quote": "Tarixni bilgan odam o‘z hikoyasini yozishdan qo‘rqmaydi.",
-      "photo": ""
+      "photo": "",
+      "look": {
+        "hair": 0,
+        "skin": 3,
+        "hairColor": 0,
+        "outfit": 1,
+        "glasses": true
+      }
     }
   ],
   "memories": [
@@ -247,6 +359,11 @@
       "createdAt": "2026-05-26"
     }
   ],
+  "reunion": {
+    "date": "2036-05-25T18:00",
+    "title": "10 yillik uchrashuv",
+    "place": "Maktab hovlisi, Navoiy"
+  },
   "closing": {
     "title": "Bu sahifa tugamaydi",
     "text": "Rasmlar qo‘shiladi. Yangi xotiralar yoziladi. Sinfingizning hikoyasi shu yerda davom etadi."

@@ -42,3 +42,14 @@ export function SectionLabel({
     </div>
   );
 }
+
+/** A strip of old sticky tape. */
+export function Tape({ className = "" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`absolute z-10 h-[18px] w-[72px] bg-[#f5ecd0]/75 shadow-sm backdrop-blur-[1px] ${className}`}
+      style={{ clipPath: "polygon(2% 0, 98% 4%, 100% 50%, 97% 100%, 3% 96%, 0 50%)" }}
+    />
+  );
+}

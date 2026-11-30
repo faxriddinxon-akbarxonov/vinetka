@@ -8,6 +8,7 @@
   "motto": "Yulduzlar ham birgalikda porlaydi.",
   "coverImage": "/images/memory-yard.jpg",
   "coverPosition": "center 55%",
+  "lastBellDate": "25-may",
   "letter": {
     "title": "Sinfim, mening yulduzlarim,",
     "text": "Siz bilan o‘tgan to‘qqiz yil — mening hayotimning eng yorqin sahifasi. Endi yo‘llar ajraladi, lekin osmon bitta.\n\nQayerda bo‘lsangiz ham, bu sahifani oching va bir-biringizni eslang.",
@@ -19,49 +20,97 @@
       "id": "b1",
       "name": "Sevinch Abdullayeva",
       "role": "Sinf sardori",
-      "quote": "Birga kulgan kunlarimiz eng yaxshi dars bo‘ldi."
+      "quote": "Birga kulgan kunlarimiz eng yaxshi dars bo‘ldi.",
+      "look": {
+        "hair": 3,
+        "skin": 0,
+        "hairColor": 0,
+        "outfit": 2
+      }
     },
     {
       "id": "b2",
       "name": "Islom Norqulov",
       "role": "Kelajakda muhandis",
-      "quote": "Robototexnika to‘garagi butun hayotimni o‘zgartirdi."
+      "quote": "Robototexnika to‘garagi butun hayotimni o‘zgartirdi.",
+      "look": {
+        "hair": 0,
+        "skin": 2,
+        "hairColor": 0,
+        "outfit": 0
+      }
     },
     {
       "id": "b3",
       "name": "Gulnoza Salimova",
       "role": "Kelajakda shifokor",
-      "quote": "Birinchi tibbiy yordamni shu maktabda o‘rgandim."
+      "quote": "Birinchi tibbiy yordamni shu maktabda o‘rgandim.",
+      "look": {
+        "hair": 2,
+        "skin": 1,
+        "hairColor": 1,
+        "outfit": 2
+      }
     },
     {
       "id": "b4",
       "name": "Rustam Yo‘ldoshev",
       "role": "Sportchi",
-      "quote": "Yugurishni maktab hovlisida boshlaganman."
+      "quote": "Yugurishni maktab hovlisida boshlaganman.",
+      "look": {
+        "hair": 4,
+        "skin": 3,
+        "hairColor": 0,
+        "outfit": 1
+      }
     },
     {
       "id": "b5",
       "name": "Zarina Toshpo‘latova",
       "role": "Rassom",
-      "quote": "Doskadagi bo‘r izlari menga ilhom beradi."
+      "quote": "Doskadagi bo‘r izlari menga ilhom beradi.",
+      "look": {
+        "hair": 5,
+        "skin": 1,
+        "hairColor": 0,
+        "outfit": 2
+      }
     },
     {
       "id": "b6",
       "name": "Bekmurod Olimov",
       "role": "Dasturchi",
-      "quote": "Birinchi o‘yinimni shu sinfda yaratdim."
+      "quote": "Birinchi o‘yinimni shu sinfda yaratdim.",
+      "look": {
+        "hair": 1,
+        "skin": 2,
+        "hairColor": 1,
+        "outfit": 0,
+        "glasses": true
+      }
     },
     {
       "id": "b7",
       "name": "Ma’rifat Qurbonova",
       "role": "Shoira",
-      "quote": "Har bir satrim sizga bag‘ishlanadi."
+      "quote": "Har bir satrim sizga bag‘ishlanadi.",
+      "look": {
+        "hair": 6,
+        "skin": 2,
+        "outfit": 2
+      }
     },
     {
       "id": "b8",
       "name": "Sanjar Halimov",
       "role": "Fotograf",
-      "quote": "Bu sahifadagi rasmlarning yarmini men tushirganman."
+      "quote": "Bu sahifadagi rasmlarning yarmini men tushirganman.",
+      "look": {
+        "hair": 0,
+        "skin": 1,
+        "hairColor": 2,
+        "outfit": 1
+      }
     }
   ],
   "teachers": [
@@ -69,13 +118,26 @@
       "id": "bt1",
       "name": "Gulnora Rahimova",
       "role": "Biologiya o‘qituvchisi",
-      "quote": "Tabiatni sevgan odam odamlarni ham sevadi."
+      "quote": "Tabiatni sevgan odam odamlarni ham sevadi.",
+      "look": {
+        "hair": 5,
+        "skin": 2,
+        "hairColor": 0,
+        "outfit": 2,
+        "glasses": true
+      }
     },
     {
       "id": "bt2",
       "name": "Shuhrat Mirzayev",
       "role": "Kimyo o‘qituvchisi",
-      "quote": "Har bir reaksiya sabr bilan boshlanadi."
+      "quote": "Har bir reaksiya sabr bilan boshlanadi.",
+      "look": {
+        "hair": 1,
+        "skin": 3,
+        "hairColor": 0,
+        "outfit": 0
+      }
     }
   ],
   "memories": [
@@ -135,6 +197,11 @@
       "createdAt": "2025-06-01"
     }
   ],
+  "reunion": {
+    "date": "2035-05-25T17:00",
+    "title": "10 yildan keyin yana birga",
+    "place": "42-maktab, Chilonzor"
+  },
   "closing": {
     "title": "Yana birga bo‘lamiz",
     "text": "Har bir yangi rasm bu sahifani yana bir bor jonlantiradi."
