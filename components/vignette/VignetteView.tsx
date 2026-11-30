@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { scrollToEl, useGateOpen } from "@/lib/experience";
 import { THEMES, themeStyle } from "@/lib/themes";
 import type { Vignette } from "@/lib/types";
 import { Album } from "./Album";
@@ -28,6 +29,16 @@ import { VinetkaSheet } from "./VinetkaSheet";
 export function VignetteView({ v }: { v: Vignette }) {
   const style = themeStyle(v.theme);
   const theme = THEMES[v.theme] ?? THEMES.oltin;
+  const gateOpen = useGateOpen();
+
+  // /v/slug#stol → jump to that chapter once the bell gate has opened
+  useEffect(() => {
+    if (!gateOpen) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const t = window.setTimeout(() => scrollToEl(document.getElementById(id), -30), 450);
+    return () => window.clearTimeout(t);
+  }, [gateOpen]);
 
   useEffect(() => {
     const bg = (style as Record<string, string>)["--v-bg"];

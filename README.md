@@ -1,15 +1,19 @@
 # Vinetka
 
-> Maktab bitiruvchilarining xotirasini abadiy saqlaydigan onlayn vinetka.
-> Bitta shablon — har bir sinf uchun alohida dizayn, alohida hikoya.
+> Maktab bitiruvchilari uchun interaktiv onlayn vinetka.
+> Oddiy sayt emas — **so‘nggi qo‘ng‘iroq bilan ochiladigan, varaqlanadigan xotira.**
 
-Vinetka — bu sinfning onlayn xotira sahifasi: qopqoq rasm, bitiruvchilar,
-ustozlar, video va rasm galereyasi, yillar xaritasi va mehmonlar kitobi.
-Sayt telefon, planshet va kompyuterda bir xil chiroyli ochiladi.
+Har bir vinetka 12 bobdan iborat sahna. Sahifa qo‘ng‘iroq chalinishi bilan
+ochiladi, sinf nomi doskaga bo‘r bilan yoziladi, 3D albom burchagidan tortib
+varaqlanadi, ustozning xati surg‘uch muhr bilan yopilgan, suratlar stol ustida —
+ularni qo‘l bilan otish mumkin. Oxirida qalpoqlar osmonga otiladi.
+Hammasi telefon, planshet va kompyuterda ishlaydi.
 
-**Shu repozitoriy — biz sotaveradigan asosiy shablon.** Har bir mijoz uchun
-faqat kontent (`JSON`) va kerak bo‘lsa ranglar o‘zgaradi; dizayn va mantiq
-o‘zgarmaydi. Shu sababli yangi vinetka tayyorlash 15–30 daqiqa ish.
+Konsepsiya va har bir bobning tafsiloti: [`docs/CONCEPT.md`](docs/CONCEPT.md).
+
+**Shu repozitoriy — biz sotadigan asosiy shablon.** Har bir mijoz uchun faqat
+kontent (`JSON`) va uslub o‘zgaradi; tajriba va mantiq bir xil. Yangi vinetka
+tayyorlash 15–30 daqiqa ish.
 
 ---
 
@@ -17,122 +21,135 @@ o‘zgarmaydi. Shu sababli yangi vinetka tayyorlash 15–30 daqiqa ish.
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
-npm start        # production server
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm start          # production server
 
 npm run lint       # ESLint
 npm run typecheck  # TypeScript
 ```
 
-Node.js 20+ (20.9 yoki 22 tavsiya etiladi).
+Node.js 20.9+ (22 tavsiya etiladi).
+
+Dev server ishlab turganda production build’ni alohida papkaga chiqarish mumkin:
+`NEXT_DIST_DIR=.next-build npx next build` (`.next` ga tegmaydi).
 
 ## Sahifalar
 
 | Manzil | Tavsif |
 | --- | --- |
-| `/` | Asosiy landing: hissiy hero, namunalar, dizayn sinovi, narxlar, FAQ |
+| `/` | Landing: hero, 12 bobli tajriba, namunalar, dizaynlar, narxlar, FAQ |
 | `/v/11-a-2026` | To‘liq namuna vinetka (**Oltin kun** uslubi) |
 | `/v/9-b-2025` | Ikkinchi namuna (**Yulduzlar** uslubi) |
 | `/v/[slug]` | Har qanday mijoz vinetkasi — `content/vignettes/<slug>.json` dan |
-| `/yaratish` | Vinetka konstruktori: 4 qadam, jonli ko‘rinish, avtosaqlash |
-| `/v/preview` | Konstruktordagi qoralamani to‘liq ekranda ko‘rish (`noindex`) |
+| `/v/[slug]#stol` | To‘g‘ridan-to‘g‘ri bobga o‘tish (qo‘ng‘iroqdan keyin) |
+| `/v/[slug]?b=<id>` | Bitiruvchining **shaxsiy havolasi** — uning kartochkasi ochiladi |
+| `/yaratish` | Konstruktor: 4 qadam, jonli ko‘rinish, avtosaqlash, JSON eksport |
+| `/v/preview` | Konstruktordagi qoralamani to‘liq ko‘rish (`noindex`) |
 
-Demo vinetka tarkibi: parallaks qopqoq, ustoz xati, bitiruvchilar kartochkalari,
-ustozlar, masonry galereya (lightbox + video), yillar xaritasi, mehmonlar
-kitobi, ulashish va yakuniy ekran.
+## 12 bob
 
-## Texnologiyalar
+| # | Bob | Komponent | Nima bo‘ladi |
+| --- | --- | --- | --- |
+| I | Qo‘ng‘iroq | `BellGate` | Qo‘ng‘iroq mayatnik fizikasi bilan tebranadi, til devorga urilganda zarba kuchiga qarab sintez qilingan ovoz jaranglaydi. Telefonni silkitib ham chalinadi (Android). |
+| II | Doska | `Chalkboard` | Sinf nomi bo‘r bilan harfma-harf yoziladi, uchidan bo‘r changi to‘kiladi. Mehmon doskaga rangli bo‘rlar bilan yozadi, latta bilan o‘chiradi. |
+| III | 3D albom | `Album` + `book/*` | three.js kitob: sahifa burchagidan tortilsa diagonal egiladi, prujina va impuls bilan varaqlanadi, o‘rta chiziq soyasi, ochilganda qattiq muqova. Telefonda bitta sahifali rejim. |
+| IV | Muhrlangan xat | `SealedLetter` | Surg‘uch muhr 6 bo‘lakka sinib, gravitatsiya bilan tushadi; qopqoq ochiladi, xat chiqib, ochiladi; so‘zlar scroll bilan siyohdek paydo bo‘ladi. |
+| V | Sinf stoli | `ClassDesk` | Har bir polaroid — qattiq jism: ushlagan nuqtangizdan prujina bilan tortiladi (aylanadi), otilsa ishqalanish bilan to‘xtaydi, tez kartochka boshqalarini urib yuboradi. Bosilsa ag‘dariladi — orqasida yozuv. |
+| VI | Ustozlar | `Teachers` | Oltin oval ramkalar o‘zini chizadi, portret “chiqib keladi”, “Rahmat” yuraklari. |
+| VII | Qorong‘i xona | `Darkroom` | Ipga qisqich bilan osilgan suratlar — mayatniklar: scroll tezligi shamol, kursor ularni turtadi. Qizil laboratoriya chirog‘i, ipli kalit bilan lampa miltillab yonadi. |
+| VIII | Yillar lentasi | `Timeline` | Bo‘lim qotadi, kino plyonkasi suriladi; proyektor yorug‘idagi kadr yorqin, yil hisoblagichi g‘ildirakdek aylanadi. |
+| IX | Klassik vinetka | `VinetkaSheet` + `sheet/drawSheet` | Barcha bitiruvchi oltin ovallarda bir varaqda yig‘iladi; **A4, 300 dpi JPG** yuklab olish. |
+| X | Tilaklar devori | `Guestbook` | Tilak qog‘oz samolyotga aylanib probka taxtaga uchadi va mixlanadi. |
+| XI | Uchrashuv | `Reunion` | Vokzal tablosi (split-flap) uchrashuvgacha sanaydi; **.ics** kalendar fayli (1 hafta oldin eslatma). |
+| XII | Final | `Finale` | Qalpoqlar osmonga otiladi: 3D aylanish, verlet-arqon popuk, pol va bir-biri bilan to‘qnashuv, konfetti. |
 
-- **Next.js 15** (App Router, Turbopack, SSG) + **React 19** + **TypeScript**
-- **Tailwind CSS v4** — dizayn tokenlari `app/globals.css` ichida
-- **Framer Motion** — parallaks, scroll-reveal, lightbox, mikro-animatsiyalar
-- **Fontlar npm orqali** (`@fontsource`) — Google Fonts’ga tashqi bog‘liqlik yo‘q,
-  oflayn va bloklangan tarmoqlarda ham ishlaydi
-- **Kontent** — fayl tizimidagi JSON (server komponentlar orqali o‘qiladi)
+Umumiy qatlamlar: `Atmosphere` (har uslubning zarrachalari), `SmoothScroll`
+(Lenis), `ChapterNav` (Mundarija + yon rels), `VignetteBar` (ovoz, mundarija,
+ulashish), `lib/sound.ts` (WebAudio sintez — fayl yo‘q), `lib/avatar.ts`
+(rasm yo‘q odamlar uchun chizilgan portret).
 
-## Papka tuzilishi
+`prefers-reduced-motion` yoqilgan bo‘lsa qo‘ng‘iroq o‘tkazib yuboriladi,
+albom oddiy sahifalar, stol tartibli to‘r, lenta gorizontal ro‘yxat bo‘ladi —
+kontent to‘liq, faqat harakat yo‘q. WebGL ishlamasa albom 2D ko‘rinishga o‘tadi.
 
-```
-app/
-  page.tsx                 # landing
-  yaratish/page.tsx        # konstruktor
-  v/[slug]/page.tsx        # mijoz vinetkasi (SSG)
-  v/preview/page.tsx       # qoralama ko‘rinishi
-  globals.css              # ranglar, tipografiya, grain, marquee
-  layout.tsx               # fontlar, SEO
-  icon.svg, sitemap.ts, robots.ts
-components/
-  site/                    # landing bo‘limlari
-  vignette/                # vinetka sahifasi qismlari
-  editor/                  # konstruktor UI
-  ui/                      # Reveal, Logo, ShareButton
-content/vignettes/*.json   # barcha mijoz vinetkalari (yagona manba)
-lib/
-  types.ts                 # Vignette, Person, Memory, Wish, TimelineItem
-  themes.ts                # 4 ta dizayn uslubi (CSS o‘zgaruvchilari)
-  content.ts               # JSON o‘qish + normalizatsiya
-  draft.ts                 # localStorage qoralama, rasm yuklash
-  site.ts                  # narxlar, FAQ, kontakt
-docs/                      # arxitektura, biznes, topshirish
-public/images/             # demo rasmlar
-```
+## Vinetka JSON tuzilishi
 
-## Vinetka qanday tuzilgan
-
-`content/vignettes/<slug>.json` — bitta vinetka. Asosiy maydonlar:
+`content/vignettes/<slug>.json` — bitta vinetka:
 
 | Maydon | Izoh |
 | --- | --- |
 | `slug` | Havola nomi: faqat `a-z`, `0-9`, `-` |
 | `theme` | `oltin` \| `tong` \| `yulduz` \| `shaftoli` \| `albom` |
-| `school`, `overline`, `className`, `graduationYear`, `motto` | Qopqoq matnlari |
-| `coverImage`, `coverPosition` | Qopqoq rasmi va uning markazi |
-| `letter` | Sinf rahbari xati (sarlavha, matn, imzo, lavozim) |
-| `graduates[]` | `{ name, role, quote, photo? }` — `photo` bo‘lsa polaroid rasmida chiqadi |
-| `teachers[]` | `{ name, role, quote, photo? }` |
+| `school`, `overline`, `className`, `graduationYear`, `motto` | Asosiy matnlar |
+| `lastBellDate` | Doskaga yoziladigan sana, masalan `"25-may"` |
+| `coverImage`, `coverPosition` | Sinf rasmi (doskadagi polaroid, albom titul sahifasi) |
+| `letter` | Sinf rahbari xati: `title`, `text`, `signature`, `role`, `photo?` |
+| `graduates[]` | `{ id, name, role, quote, photo?, look? }` |
+| `teachers[]` | `{ id, name, role, quote, photo?, look? }` |
 | `memories[]` | `{ type: "photo" \| "video", src, poster?, title?, caption?, date?, ratio? }` |
-| `timeline[]` | `{ year, title, text, photo? }` — kino lentasi kadri |
-| `wishes[]` | Boshlang‘ich tabriklar |
-| `closing`, `contact`, `audioUrl` | Yakun va aloqa |
+| `timeline[]` | `{ id, year, title, text?, photo? }` |
+| `wishes[]` | Boshlang‘ich tilaklar |
+| `reunion` | `{ date: "2036-05-25T18:00", title?, place? }` — bo‘lmasa bob chiqmaydi |
+| `closing`, `contact`, `audioUrl` | Yakun matni, aloqa, fon musiqasi |
+
+`look` — rasm hali yo‘q odam uchun chizilgan portret:
+`{ hair: 0–6, skin: 0–4, hairColor: 0–3, outfit: 0–2, glasses }`
+(soch: qisqa, yon tarash, uzun, oq bantik, jingalak, tugun, ro‘mol).
+Konstruktorda bu tanlov tugmalar bilan qilinadi.
 
 To‘ldirilmagan maydonlar xavfsiz — `lib/normalize.ts` bo‘sh ro‘yxatlarni
 tashlab yuboradi, sahifa buzilmaydi.
 
-## Animatsiyali tajriba (scroll)
-
-Vinetka oddiy sayt emas, varaqlanadigan albom kabi ishlaydi:
-
-1. **Albom ochilishi** (`AlbumIntro`) — scroll qilganda charm muqovali albom 3D
-   ochiladi: chap varaqda bag‘ishlov, o‘ngda sinf rasmi polaroid ko‘rinishida.
-2. **Xat** — ustoz xatining so‘zlari scroll bilan birma-bir “siyoh bo‘lib”
-   paydo bo‘ladi, imzo qo‘lyozma shriftda (Caveat).
-3. **Polaroid devori** — bitiruvchilar sochilib tushib, qiyshiq yopishtirilgan
-   polaroidlar bo‘lib joylashadi; bosilsa katta kartochka ochiladi (← → Esc).
-4. **Xotiralar** — har bir surat eski polaroid kabi “chiqib keladi” (oqish → rangli).
-5. **Yillar lentasi** — bo‘lim qotadi va kino plyonkasi yonga suriladi.
-6. **Yakun** — konfetti va bitiruv qalpoqchalari otiladi.
-7. Butun sahifa ustida yengil harakatlanuvchi kino donadorligi (film grain).
-
-`prefers-reduced-motion` yoqilgan qurilmalarda barcha animatsiyalar o‘chadi va
-kontent oddiy, statik ko‘rinishda chiqadi.
-
 ## Dizayn uslublari
 
-Barcha ranglar CSS o‘zgaruvchilari orqali beriladi (`lib/themes.ts`):
+Ranglar va atmosfera `lib/themes.ts` da:
 
-| ID | Nomi | Kayfiyat |
-| --- | --- | --- |
-| `oltin` | Oltin kun | Tungi, iliq oltin — asosiy va eng ko‘p sotiladigan |
-| `tong` | Tong | Yorug‘, bosma albom hissi |
-| `yulduz` | Yulduzlar | Tungi osmon, kumush, zamonaviy |
-| `shaftoli` | Shaftoli | Issiq terrakota, samimiy |
-| `albom` | Eski albom | Sarg‘aygan qog‘oz, sepiya rasmlar, qo‘lyozma |
+| ID | Nomi | Atmosfera | Kayfiyat |
+| --- | --- | --- | --- |
+| `oltin` | Oltin kun | oltin chang zarralari | Kechki iliq yorug‘lik — asosiy |
+| `tong` | Tong | yorug‘lik nurlari | Yorug‘, bosma albom |
+| `yulduz` | Yulduzlar | yulduzli osmon, uchar yulduzlar | Tungi, kinematik |
+| `shaftoli` | Shaftoli | to‘kilayotgan gul barglari | Issiq, samimiy |
+| `albom` | Eski albom | eski kino: dog‘, tirnalish, miltillash | Sepiya, nostalgik |
 
-Yangi uslub qo‘shish: `lib/themes.ts` ga bitta obyekt (9 ta CSS o‘zgaruvchisi,
-jumladan `--v-photo` — rasmlarga beriladigan filtr, `--v-paper` — polaroid/albom qog‘ozi rangi)
-va `lib/types.ts` dagi `ThemeId` ga qiymat qo‘shish kifoya. Butun sahifa,
-konstruktor va landing avtomatik yangilanadi.
+Yangi uslub: `lib/themes.ts` ga bitta obyekt (12 ta CSS o‘zgaruvchisi:
+`--v-bg`, `--v-ink`, `--v-accent`, `--v-photo` (rasm filtri), `--v-paper`,
+`--v-board` (doska rangi), `--v-desk` (stol yog‘ochi)…) va `atmosphere` turi,
+hamda `lib/types.ts` dagi `ThemeId` ga qiymat. Konstruktor va landing
+avtomatik yangilanadi.
+
+## Texnologiyalar
+
+- **Next.js 15** (App Router, Turbopack, SSG) + **React 19** + **TypeScript**
+- **three.js** — 3D albom (faqat kerak bo‘lganda yuklanadi, alohida chunk)
+- **Framer Motion** — scroll animatsiyalar, sahna o‘tishlari
+- **Lenis** — silliq g‘ildirak scroll (sensorli ekranda tabiiy scroll)
+- **WebAudio** — barcha tovushlar kodda sintez qilinadi (qo‘ng‘iroq, varaq,
+  bo‘r, muhr, qalpoq…), audio fayl va litsenziya kerak emas
+- **Canvas 2D** — albom sahifalari, klassik vinetka, qalpoqlar fizikasi, atmosfera
+- **Tailwind CSS v4**, fontlar `@fontsource` orqali (Cormorant, Manrope, Caveat)
+
+## Papka tuzilishi
+
+```
+app/                       # sahifalar, globals.css (barcha teksturalar)
+components/
+  site/                    # landing (Experience — 12 bob ko‘rgazmasi)
+  vignette/                # vinetka boblari
+    book/                  # BookEngine (three.js) + pageArt (sahifa rasmlari)
+    sheet/                 # drawSheet (klassik vinetka, chop etish)
+  editor/                  # konstruktor
+  ui/                      # umumiy UI
+content/vignettes/*.json   # mijoz vinetkalari (yagona manba)
+lib/
+  types.ts, normalize.ts   # ma’lumot modeli
+  themes.ts                # 5 uslub + atmosfera
+  sound.ts                 # WebAudio sintez
+  avatar.ts                # chizilgan portret generatori
+  experience.ts            # darvoza holati, scroll qulfi, Lenis, hooklar
+docs/                      # konsepsiya, arxitektura, biznes, topshirish
+```
 
 ## Yangi mijoz vinetkasini qo‘shish
 
@@ -144,29 +161,21 @@ Batafsil: [`docs/HANDOFF.md`](docs/HANDOFF.md).
 
 ## Hozirgi cheklovlar (halol ro‘yxat)
 
-Bu — **shablon va MVP**, to‘liq backend emas:
-
-- Konstruktordagi ma’lumotlar **brauzer xotirasida** (localStorage) saqlanadi.
-  Boshqa qurilmada ochilmaydi — mijozga topshirish uchun JSON eksport qilinadi.
-- Konstruktorda rasmlar brauzerda avtomatik siqiladi (1600px, JPEG) va
-  localStorage’ga yoziladi — 15–20 tadan ko‘p rasm sig‘masligi mumkin. Katta
-  arxiv uchun hozircha URL ishlatiladi; production’da obyekt saqlash kerak.
-- Mehmonlar kitobi tabriklari faqat o‘z brauzerida ko‘rinadi. Server API kerak.
+- Konstruktor ma’lumotlari **brauzer xotirasida** (localStorage). Mijozga JSON
+  eksport qilinadi. Rasmlar brauzerda siqiladi; katta arxiv uchun URL ishlating.
+- Tilaklar, “Rahmat” va doskadagi yozuvlar faqat o‘z brauzerida saqlanadi —
+  hamma ko‘rishi uchun server API kerak (`docs/ARCHITECTURE.md`).
+- Klassik vinetkani yuklab olish uchun suratlar shu saytda yoki CORS ruxsati bor
+  manzilda bo‘lishi kerak (aks holda brauzer canvas’ni eksport qilmaydi).
 - Narxlar, telefon va Telegram — `lib/site.ts` dagi **placeholder** qiymatlar.
-- Demo videolar YouTube’dagi namuna havola; mijoz videosi bilan almashtiriladi.
 - To‘lov, autentifikatsiya, admin panel hali yo‘q.
-
-Keyingi qadamlar va backend rejasi: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
-biznes modeli: [`docs/BUSINESS.md`](docs/BUSINESS.md).
 
 ## Deploy
 
 Eng oson yo‘l — **Vercel** (GitHub repozitoriyni ulash kifoya). `npm run build`
 statik sahifalarni generatsiya qiladi; `content/` o‘zgarganda qayta deploy kerak.
-Kontentni CMS’dan boshqarish kerak bo‘lsa, `docs/ARCHITECTURE.md` dagi
-Supabase variantiga o‘tamiz.
 
 ## Litsenziya / egalik
 
-Shablon va brend — Vinetka jamoasi ichki mahsuloti. Mijozga faqat tayyor
-vinetka va kontent topshiriladi; manba kod uchinchi shaxslarga sotilmaydi.
+Shablon va brend — Vinetka jamoasi ichki mahsuloti. Mijozga tayyor vinetka va
+kontent topshiriladi; manba kod uchinchi shaxslarga sotilmaydi.

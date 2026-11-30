@@ -9,7 +9,7 @@ import { lockScroll, unlockScroll } from "@/lib/experience";
 import { play } from "@/lib/sound";
 import { THEMES } from "@/lib/themes";
 import type { Vignette } from "@/lib/types";
-import type { SheetAssets, SheetData, SheetTheme } from "./sheet/drawSheet";
+import type { SheetAssets, SheetCache, SheetData, SheetTheme } from "./sheet/drawSheet";
 import { SectionLabel } from "./shared";
 
 const RATIO = 297 / 210; // A4 landscape
@@ -21,6 +21,7 @@ export function VinetkaSheet({ v }: { v: Vignette }) {
   const holder = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const assets = useRef<SheetAssets | null>(null);
+  const cache = useRef<SheetCache | null>(null);
   const progress = useRef(0);
   const started = useRef(false);
   const [busy, setBusy] = useState(false);
@@ -57,7 +58,8 @@ export function VinetkaSheet({ v }: { v: Vignette }) {
     const c = canvas.current;
     const h = holder.current;
     if (!c || !h || !assets.current) return;
-    const { drawSheet } = await import("./sheet/drawSheet");
+    const { drawSheet, createSheetCache } = await import("./sheet/drawSheet");
+    cache.current ??= createSheetCache();
     const w = h.clientWidth;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const W = Math.round(w * dpr);
@@ -68,7 +70,7 @@ export function VinetkaSheet({ v }: { v: Vignette }) {
     }
     const ctx = c.getContext("2d");
     if (!ctx) return;
-    drawSheet(ctx, W, H, data, theme(), assets.current, progress.current);
+    drawSheet(ctx, W, H, data, theme(), assets.current, progress.current, cache.current);
   }, [data, theme]);
 
   // load portraits, then assemble the sheet when it scrolls into view

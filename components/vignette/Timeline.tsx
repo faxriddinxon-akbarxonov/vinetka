@@ -78,7 +78,7 @@ export function Timeline({ v }: { v: Vignette }) {
 
   if (reduce) {
     return (
-      <section id="yillar" data-chapter="Yillar" className="v-line border-t py-24">
+      <section ref={ref} id="yillar" data-chapter="Yillar" className="relative py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">{heading}</div>
         <div className="mt-10 flex gap-5 overflow-x-auto px-5 pb-6 sm:px-8">
           {v.timeline.map((item, i) => (

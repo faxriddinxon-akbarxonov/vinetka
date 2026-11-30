@@ -30,6 +30,13 @@ export type SheetTheme = {
 
 export type SheetAssets = Map<string, HTMLImageElement | null>;
 
+/** Pre-rendered layers so the on-screen assembly animation stays at 60 fps. */
+export type SheetCache = { key: string; bg?: HTMLCanvasElement; sprites: Map<number, HTMLCanvasElement> };
+
+export function createSheetCache(): SheetCache {
+  return { key: "", sprites: new Map() };
+}
+
 export async function loadSheetAssets(data: SheetData): Promise<SheetAssets> {
   await ensureFonts();
   const all = [...data.teachers, ...data.graduates];
@@ -141,41 +148,31 @@ export function drawSheet(
   theme: SheetTheme,
   assets: SheetAssets,
   progress = 1,
+  cache?: SheetCache,
 ) {
   const s = W / 1400;
+  if (cache && cache.key !== `${W}x${H}`) {
+    cache.key = `${W}x${H}`;
+    cache.bg = undefined;
+    cache.sprites.clear();
+  }
   const { slots, m } = sheetLayout(data, W, H);
   const ink = theme.dark ? "#f5ead2" : "#2c241b";
   const sub = theme.dark ? "rgba(245,234,210,0.7)" : "rgba(44,36,27,0.65)";
 
-  // background
-  if (theme.dark) {
-    const g = ctx.createRadialGradient(W / 2, H * 0.4, W * 0.1, W / 2, H * 0.5, W * 0.75);
-    g.addColorStop(0, mix(theme.bg, "#ffffff", 0.08));
-    g.addColorStop(1, mix(theme.bg, "#000000", 0.2));
-    ctx.fillStyle = g;
-  } else {
-    const g = ctx.createRadialGradient(W / 2, H * 0.4, W * 0.1, W / 2, H * 0.5, W * 0.75);
-    g.addColorStop(0, theme.paper);
-    g.addColorStop(1, mix(theme.paper, "#8a6a3a", 0.18));
-    ctx.fillStyle = g;
-  }
-  ctx.fillRect(0, 0, W, H);
-  // damask-like faint pattern
-  ctx.save();
-  ctx.globalAlpha = theme.dark ? 0.05 : 0.06;
-  ctx.strokeStyle = theme.dark ? "#f3d9a0" : "#7a5a33";
-  ctx.lineWidth = 1 * s;
-  const step = 70 * s;
-  for (let y = step / 2; y < H; y += step) {
-    for (let x = (Math.round(y / step) % 2 ? step / 2 : 0); x < W; x += step) {
-      ctx.beginPath();
-      ctx.moveTo(x, y - 12 * s);
-      ctx.quadraticCurveTo(x + 10 * s, y, x, y + 12 * s);
-      ctx.quadraticCurveTo(x - 10 * s, y, x, y - 12 * s);
-      ctx.stroke();
+  // background (painted once into the cache when animating)
+  if (cache) {
+    if (!cache.bg) {
+      const c = document.createElement("canvas");
+      c.width = W;
+      c.height = H;
+      paintBackground(c.getContext("2d")!, W, H, theme, s);
+      cache.bg = c;
     }
+    ctx.drawImage(cache.bg, 0, 0);
+  } else {
+    paintBackground(ctx, W, H, theme, s);
   }
-  ctx.restore();
 
   // ornate border, drawn progressively
   const bp = ease(progress * 1.6);
@@ -264,50 +261,21 @@ export function drawSheet(
     ctx.scale(sc, sc);
     const w = slot.w;
     const h = slot.h;
-    // drop shadow
-    ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.35)";
-    ctx.shadowBlur = 14 * s;
-    ctx.shadowOffsetY = 6 * s;
-    ctx.fillStyle = theme.dark ? "#111" : "#d8cfbf";
-    ctx.beginPath();
-    ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-    // photo
-    ctx.save();
-    ctx.beginPath();
-    ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2);
-    ctx.clip();
-    const img = assets.get(slot.image);
-    if (img) {
-      if (theme.photoFilter && theme.photoFilter !== "none") ctx.filter = theme.photoFilter;
-      drawImageCover(ctx, img, -w / 2, -h / 2, w, h);
-      ctx.filter = "none";
+    const img = assets.get(slot.image) ?? null;
+    if (cache) {
+      let sprite = cache.sprites.get(i);
+      if (!sprite) {
+        sprite = document.createElement("canvas");
+        sprite.width = Math.ceil(w * 1.5);
+        sprite.height = Math.ceil(h * 1.45);
+        const sc2 = sprite.getContext("2d")!;
+        sc2.translate(sprite.width / 2, sprite.height / 2);
+        paintPortrait(sc2, w, h, s, slot.teacher, theme, img);
+        cache.sprites.set(i, sprite);
+      }
+      ctx.drawImage(sprite, -sprite.width / 2, -sprite.height / 2);
     } else {
-      ctx.fillStyle = "#bfb5a5";
-      ctx.fillRect(-w / 2, -h / 2, w, h);
-    }
-    const vg = ctx.createRadialGradient(0, 0, w * 0.3, 0, 0, w * 0.75);
-    vg.addColorStop(0, "rgba(0,0,0,0)");
-    vg.addColorStop(1, "rgba(40,25,10,0.35)");
-    ctx.fillStyle = vg;
-    ctx.fillRect(-w / 2, -h / 2, w, h);
-    ctx.restore();
-    // gilded frame
-    const fg = goldGradient(ctx, -w / 2, -h / 2, w / 2, h / 2);
-    ctx.strokeStyle = fg;
-    ctx.lineWidth = Math.max(2, w * (slot.teacher ? 0.07 : 0.06));
-    ctx.beginPath();
-    ctx.ellipse(0, 0, w / 2 + ctx.lineWidth * 0.35, h / 2 + ctx.lineWidth * 0.35, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.fillStyle = fg;
-    const beads = slot.teacher ? 30 : 22;
-    for (let k = 0; k < beads; k++) {
-      const a = (k / beads) * Math.PI * 2;
-      ctx.beginPath();
-      ctx.arc(Math.cos(a) * (w / 2 + w * 0.085), Math.sin(a) * (h / 2 + w * 0.085), Math.max(1, w * 0.018), 0, Math.PI * 2);
-      ctx.fill();
+      paintPortrait(ctx, w, h, s, slot.teacher, theme, img);
     }
     ctx.restore();
 
@@ -377,4 +345,91 @@ function parseHex(c: string): [number, number, number] | null {
   if (!m) return null;
   const v = parseInt(m[1], 16);
   return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+}
+
+function paintBackground(ctx: CanvasRenderingContext2D, W: number, H: number, theme: SheetTheme, s: number) {
+  if (theme.dark) {
+    const g = ctx.createRadialGradient(W / 2, H * 0.4, W * 0.1, W / 2, H * 0.5, W * 0.75);
+    g.addColorStop(0, mix(theme.bg, "#ffffff", 0.08));
+    g.addColorStop(1, mix(theme.bg, "#000000", 0.2));
+    ctx.fillStyle = g;
+  } else {
+    const g = ctx.createRadialGradient(W / 2, H * 0.4, W * 0.1, W / 2, H * 0.5, W * 0.75);
+    g.addColorStop(0, theme.paper);
+    g.addColorStop(1, mix(theme.paper, "#8a6a3a", 0.18));
+    ctx.fillStyle = g;
+  }
+  ctx.fillRect(0, 0, W, H);
+  // damask-like faint pattern
+  ctx.save();
+  ctx.globalAlpha = theme.dark ? 0.05 : 0.06;
+  ctx.strokeStyle = theme.dark ? "#f3d9a0" : "#7a5a33";
+  ctx.lineWidth = 1 * s;
+  const step = 70 * s;
+  for (let y = step / 2; y < H; y += step) {
+    for (let x = (Math.round(y / step) % 2 ? step / 2 : 0); x < W; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - 12 * s);
+      ctx.quadraticCurveTo(x + 10 * s, y, x, y + 12 * s);
+      ctx.quadraticCurveTo(x - 10 * s, y, x, y - 12 * s);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+
+}
+
+function paintPortrait(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  s: number,
+  teacher: boolean,
+  theme: SheetTheme,
+  img: HTMLImageElement | null,
+) {
+    // drop shadow
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.35)";
+    ctx.shadowBlur = 14 * s;
+    ctx.shadowOffsetY = 6 * s;
+    ctx.fillStyle = theme.dark ? "#111" : "#d8cfbf";
+    ctx.beginPath();
+    ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    // photo
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2);
+    ctx.clip();
+    if (img) {
+      if (theme.photoFilter && theme.photoFilter !== "none") ctx.filter = theme.photoFilter;
+      drawImageCover(ctx, img, -w / 2, -h / 2, w, h);
+      ctx.filter = "none";
+    } else {
+      ctx.fillStyle = "#bfb5a5";
+      ctx.fillRect(-w / 2, -h / 2, w, h);
+    }
+    const vg = ctx.createRadialGradient(0, 0, w * 0.3, 0, 0, w * 0.75);
+    vg.addColorStop(0, "rgba(0,0,0,0)");
+    vg.addColorStop(1, "rgba(40,25,10,0.35)");
+    ctx.fillStyle = vg;
+    ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.restore();
+    // gilded frame
+    const fg = goldGradient(ctx, -w / 2, -h / 2, w / 2, h / 2);
+    ctx.strokeStyle = fg;
+    ctx.lineWidth = Math.max(2, w * (teacher ? 0.07 : 0.06));
+    ctx.beginPath();
+    ctx.ellipse(0, 0, w / 2 + ctx.lineWidth * 0.35, h / 2 + ctx.lineWidth * 0.35, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = fg;
+    const beads = teacher ? 30 : 22;
+    for (let k = 0; k < beads; k++) {
+      const a = (k / beads) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * (w / 2 + w * 0.085), Math.sin(a) * (h / 2 + w * 0.085), Math.max(1, w * 0.018), 0, Math.PI * 2);
+      ctx.fill();
+    }
 }

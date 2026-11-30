@@ -70,9 +70,9 @@ export function Hero() {
             className="fade-up mt-8 max-w-xl text-[15px] leading-relaxed text-ivory-dim/85 sm:text-base"
             style={{ animationDelay: "0.6s" }}
           >
-            Onlayn vinetka — sinf rasmlari, ustozlar, videolar va yillar davomida
-            yig‘ilgan xotiralar bitta chiroyli sahifada. Bir havola. Butun sinf.
-            Abadiy.
+            Onlayn vinetka — so‘nggi qo‘ng‘iroq bilan ochiladigan, varaqlanadigan 3D albom.
+            Suratlarni qo‘lingizga olasiz, ustozning muhrlangan xatini ochasiz, oxirida
+            qalpoqlarni osmonga otasiz. Bir havola. Butun sinf. Abadiy.
           </p>
 
           <div
@@ -103,8 +103,9 @@ export function Hero() {
           >
             {[
               ["2026", "bitiruv yili"],
-              ["14 · 4", "bitiruvchi va ustoz"],
-              ["1", "havola — abadiy"],
+              ["12", "bobli tajriba"],
+              ["5", "dizayn uslubi"],
+              ["A4", "chop etiladigan vinetka"],
             ].map(([value, label]) => (
               <div key={label} className="flex items-baseline gap-2.5">
                 <span className="font-serif text-2xl text-gold">{value}</span>

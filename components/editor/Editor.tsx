@@ -25,8 +25,9 @@ import {
   loadDraft,
   saveDraft,
 } from "@/lib/draft";
+import { avatarDataUrl, HAIR_STYLES, resolveLook } from "@/lib/avatar";
 import { THEME_LIST, themeStyle } from "@/lib/themes";
-import type { Memory, Person, Vignette } from "@/lib/types";
+import type { AvatarLook, Memory, Person, Vignette } from "@/lib/types";
 import { cn, isVideoUrl, uid } from "@/lib/utils";
 import { PreviewCard } from "./PreviewCard";
 import {
@@ -367,6 +368,13 @@ export function Editor() {
                     placeholder="Biz birga yozgan yillar hech qachon tugamaydi."
                   />
                 </Field>
+                <Field label="So‘nggi qo‘ng‘iroq sanasi" hint="doskaga bo‘r bilan yoziladi">
+                  <Input
+                    value={draft.lastBellDate ?? ""}
+                    onChange={(e) => patch({ lastBellDate: e.target.value })}
+                    placeholder="25-may"
+                  />
+                </Field>
 
                 <div className="my-2 h-px bg-white/10" />
 
@@ -622,6 +630,9 @@ export function Editor() {
                         name={p.name}
                         onFile={(f) => uploadPersonPhoto("graduates", p.id, f)}
                         onClear={() => patchPerson("graduates", p.id, { photo: undefined })}
+                        seed={p.id}
+                        look={p.look}
+                        onLook={(look) => patchPerson("graduates", p.id, { look })}
                       />
                       <div className="grid gap-3 sm:grid-cols-[1fr_1fr]">
                         <Field label="Ism familiya">
@@ -694,6 +705,9 @@ export function Editor() {
                         name={p.name}
                         onFile={(f) => uploadPersonPhoto("teachers", p.id, f)}
                         onClear={() => patchPerson("teachers", p.id, { photo: undefined })}
+                        seed={p.id}
+                        look={p.look}
+                        onLook={(look) => patchPerson("teachers", p.id, { look })}
                       />
                       <div className="grid gap-3 sm:grid-cols-2">
                         <Field label="Ism familiya">
@@ -974,8 +988,97 @@ export function Editor() {
                           placeholder="Oq ko‘ylaklar, gullar va yig‘lash…"
                         />
                       </Field>
+                      <Field label="Kadr rasmi" hint="kino lentasida chiqadi">
+                        <div className="flex items-center gap-3">
+                          {t.photo && (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={t.photo} alt="" className="h-10 w-16 shrink-0 rounded-sm object-cover" />
+                          )}
+                          <Input
+                            value={t.photo?.startsWith("data:") ? "(yuklangan rasm)" : (t.photo ?? "")}
+                            onChange={(e) =>
+                              setDraft((d) =>
+                                d
+                                  ? {
+                                      ...d,
+                                      timeline: d.timeline.map((x) =>
+                                        x.id === t.id ? { ...x, photo: e.target.value || undefined } : x,
+                                      ),
+                                    }
+                                  : d,
+                              )
+                            }
+                            placeholder="/images/memory-yard.jpg yoki https://…"
+                          />
+                          <label className="shrink-0 cursor-pointer text-[10.5px] text-gold/80 hover:text-gold">
+                            Yuklash
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={async (e) => {
+                                const f = e.target.files?.[0];
+                                e.target.value = "";
+                                if (!f) return;
+                                try {
+                                  const url = await compressImage(f, 1200, 0.8);
+                                  setDraft((d) =>
+                                    d
+                                      ? { ...d, timeline: d.timeline.map((x) => (x.id === t.id ? { ...x, photo: url } : x)) }
+                                      : d,
+                                  );
+                                } catch (err) {
+                                  setUploadMsg(err instanceof Error ? err.message : "Yuklab bo‘lmadi.");
+                                }
+                              }}
+                            />
+                          </label>
+                        </div>
+                      </Field>
                     </EditorCard>
                   ))}
+                </div>
+
+                <div className="h-px bg-white/10" />
+
+                <div>
+                  <h3 className="font-serif text-xl text-ivory">Uchrashuv</h3>
+                  <p className="mt-1 text-[11.5px] text-ivory-dim/45">
+                    Vinetkada split-flap tablo uchrashuvgacha qolgan vaqtni sanaydi. Bo‘sh qoldirsangiz, bo‘lim chiqmaydi.
+                  </p>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <Field label="Sana va vaqt">
+                    <Input
+                      type="datetime-local"
+                      value={draft.reunion?.date?.slice(0, 16) ?? ""}
+                      onChange={(e) =>
+                        patch({
+                          reunion: e.target.value ? { ...draft.reunion, date: e.target.value } : undefined,
+                        })
+                      }
+                    />
+                  </Field>
+                  <Field label="Nomi">
+                    <Input
+                      value={draft.reunion?.title ?? ""}
+                      disabled={!draft.reunion?.date}
+                      onChange={(e) =>
+                        draft.reunion && patch({ reunion: { ...draft.reunion, title: e.target.value } })
+                      }
+                      placeholder="10 yillik uchrashuv"
+                    />
+                  </Field>
+                  <Field label="Joyi">
+                    <Input
+                      value={draft.reunion?.place ?? ""}
+                      disabled={!draft.reunion?.date}
+                      onChange={(e) =>
+                        draft.reunion && patch({ reunion: { ...draft.reunion, place: e.target.value } })
+                      }
+                      placeholder="Maktab hovlisi"
+                    />
+                  </Field>
                 </div>
 
                 <div className="h-px bg-white/10" />
@@ -1158,40 +1261,92 @@ export function Editor() {
   );
 }
 
+const SKIN_SWATCHES = ["#f3d4bb", "#e9c29f", "#dcaa82", "#c99067", "#a8714c"];
+
 function PhotoPicker({
   photo,
   name,
   onFile,
   onClear,
+  seed,
+  look,
+  onLook,
 }: {
   photo?: string;
   name: string;
   onFile: (file: File) => void;
   onClear: () => void;
+  seed: string;
+  look?: AvatarLook;
+  onLook: (look: AvatarLook) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
+  const resolved = resolveLook(seed, look);
+  const set = (p: Partial<AvatarLook>) =>
+    onLook({
+      hair: resolved.hair,
+      skin: resolved.skin,
+      hairColor: resolved.hairColor,
+      outfit: resolved.outfit,
+      glasses: resolved.glasses,
+      ...p,
+    });
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-start gap-3">
       <button
         type="button"
         onClick={() => input.current?.click()}
-        className="relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-sm border border-dashed border-white/20 text-ivory-dim/50 transition-colors hover:border-gold/60 hover:text-gold"
+        className="relative h-[70px] w-14 shrink-0 overflow-hidden rounded-sm border border-dashed border-white/20 text-ivory-dim/50 transition-colors hover:border-gold/60"
         aria-label={photo ? "Rasmni almashtirish" : "Rasm yuklash"}
+        title={photo ? "Rasmni almashtirish" : "Rasm yuklash"}
       >
-        {photo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={photo} alt={name || "Rasm"} className="absolute inset-0 size-full object-cover" />
-        ) : (
-          <ImagePlus className="size-4" />
-        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={photo || avatarDataUrl(seed, look)} alt={name || "Portret"} className="absolute inset-0 size-full object-cover" />
+        <span className="absolute inset-x-0 bottom-0 bg-black/55 py-0.5 text-center text-[8px] text-white/85">
+          {photo ? "almashtirish" : "yuklash"}
+        </span>
       </button>
-      <div className="text-[11px] leading-relaxed text-ivory-dim/50">
+      <div className="min-w-0 flex-1 text-[11px] leading-relaxed text-ivory-dim/55">
         {photo ? (
-          <button type="button" onClick={onClear} className="text-ivory-dim/60 underline-offset-2 hover:text-red-300 hover:underline">
+          <button
+            type="button"
+            onClick={onClear}
+            className="text-ivory-dim/60 underline-offset-2 hover:text-red-300 hover:underline"
+          >
             Rasmni olib tashlash
           </button>
         ) : (
-          <span>Portret rasmi (ixtiyoriy) — vinetkada polaroid bo‘lib chiqadi</span>
+          <div className="space-y-1.5">
+            <p>Rasm hali yo‘q — chizilgan portret chiqadi:</p>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <select
+                value={resolved.hair}
+                onChange={(e) => set({ hair: Number(e.target.value) })}
+                className="rounded-sm border border-white/15 bg-ink-3 px-1.5 py-0.5 text-[11px] text-ivory"
+                aria-label="Soch turmagi"
+              >
+                {HAIR_STYLES.map((h, i) => (
+                  <option key={h} value={i}>
+                    {h}
+                  </option>
+                ))}
+              </select>
+              {SKIN_SWATCHES.map((c, i) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => set({ skin: i })}
+                  aria-label={`Teri rangi ${i + 1}`}
+                  className={`size-4 rounded-full border ${resolved.skin === i ? "border-gold ring-1 ring-gold" : "border-white/20"}`}
+                  style={{ background: c }}
+                />
+              ))}
+              <label className="ml-1 inline-flex items-center gap-1">
+                <input type="checkbox" checked={resolved.glasses} onChange={(e) => set({ glasses: e.target.checked })} />
+                ko‘zoynak
+              </label>
+            </div>
+          </div>
         )}
       </div>
       <input

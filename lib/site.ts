@@ -22,6 +22,7 @@ export const PLANS = [
       "1 ta video",
       "1 ta dizayn uslubi",
       "Shaxsiy havola (vinetka.uz/v/sinfingiz)",
+      "3D varaqlanadigan albom",
       "1 yil hosting",
     ],
     cta: "Boshlash",
@@ -36,9 +37,12 @@ export const PLANS = [
     features: [
       "Bitta onlayn vinetka",
       "Cheksiz rasm va videolar",
-      "4 ta dizayn uslubi",
+      "5 ta dizayn uslubi",
+      "To‘liq interaktiv tajriba: qo‘ng‘iroq, doska, 3D albom, sinf stoli",
+      "Chop etiladigan klassik vinetka (A4, 300 dpi)",
+      "Har bir bitiruvchiga shaxsiy havola",
+      "Uchrashuv tablosi va tilaklar devori",
       "Fon musiqasi",
-      "Mehmonlar kitobi (tabriklar)",
       "O‘z domeningiz (sinf.uz)",
       "3 yil hosting",
       "Vinetka jamoasi tomonidan yig‘ish",
@@ -82,11 +86,19 @@ export const FAQ = [
   },
   {
     q: "Dizaynni o‘zimizga moslashtira olamizmi?",
-    a: "Ha. 4 ta tayyor uslub bor: Oltin kun, Tong, Yulduzlar va Shaftoli. Maktab ranglari, logo va shiorni qo‘shishimiz mumkin. Maktab tarifida to‘liq brending qilinadi.",
+    a: "Ha. 5 ta tayyor uslub bor: Oltin kun, Tong, Yulduzlar, Shaftoli va Eski albom. Har birining o‘z atmosferasi bor — oltin chang, yulduzli osmon, gul barglari yoki eski kino lentasi. Maktab ranglari, logo va shiorni ham qo‘shamiz.",
   },
   {
     q: "Telefon orqali ochiladimi?",
-    a: "Ha, sayt telefon, planshet va kompyuterda bir xil chiroyli ko‘rinadi. Havolani Telegram yoki WhatsApp orqali yuborsangiz bo‘ldi.",
+    a: "Ha. Telefonda albom bitta sahifadan varaqlanadi, suratlarni barmoq bilan otish mumkin, qo‘ng‘iroqni esa telefonni silkitib ham chalsa bo‘ladi. Havolani Telegram yoki WhatsApp orqali yuborsangiz bo‘ldi.",
+  },
+  {
+    q: "Bu oddiy saytdan nimasi bilan farq qiladi?",
+    a: "Vinetka — 12 bobli tajriba. Sahifa so‘nggi qo‘ng‘iroq bilan ochiladi, sinf nomi doskaga bo‘r bilan yoziladi, albom haqiqiy kitobdek varaqlanadi, ustozning xati muhr bilan yopilgan, suratlar stol ustida — ularni qo‘l bilan otish mumkin. Oxirida qalpoqlar osmonga otiladi.",
+  },
+  {
+    q: "Qog‘oz vinetka ham bo‘ladimi?",
+    a: "Ha. Har bir onlayn vinetkadan klassik vinetka varag‘i avtomatik yig‘iladi — barcha bitiruvchilar oltin oval ramkalarda. Uni A4 formatda, 300 dpi sifatda yuklab olib, istalgan fotosalonda chop etish mumkin.",
   },
   {
     q: "To‘lov qanday amalga oshiriladi?",
@@ -95,7 +107,7 @@ export const FAQ = [
 ];
 
 export const STATS = [
-  { value: "4", label: "dizayn uslubi" },
+  { value: "5", label: "dizayn uslubi" },
   { value: "1", label: "havola — butun sinf" },
   { value: "∞", label: "xotira" },
 ];

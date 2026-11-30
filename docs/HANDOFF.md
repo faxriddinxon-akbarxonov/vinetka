@@ -39,14 +39,20 @@ Bitta vinetka uchun 30 daqiqalik jarayon. Tartibni buzmaslik muhim.
 ## 4. Sifat nazorati (QA)
 
 - [ ] Telefon (390×844) va desktop (1440×900) da ochib ko‘rish
-- [ ] Qopqoq matni rasm ustida o‘qiladi (qora gradient bor)
+- [ ] Qo‘ng‘iroq chalinadi va darvoza ochiladi; doskada sinf nomi to‘g‘ri yozilgan
+- [ ] 3D albom: muqova o‘zi ochiladi, barcha bitiruvchilar sahifasi bor, imzolar sahifasi to‘liq
+- [ ] Rasmsiz odamlarga mos chizilgan portret tanlangan (soch, teri, ko‘zoynak)
+- [ ] Sinf stoli: kartochkalar otiladi, orqasida iqtibos to‘g‘ri
+- [ ] Klassik vinetka: “Yuklab olish” A4 JPG beradi, ismlar sig‘adi
+- [ ] Uchrashuv sanasi to‘g‘ri, .ics fayl kalendarga qo‘shiladi
+- [ ] Shaxsiy havola `?b=<id>` kerakli kartochkani ochadi
 - [ ] Barcha rasmlar yuklanadi, sindirilgan havola yo‘q
 - [ ] Video ochiladi (embed ruxsat etilgan)
 - [ ] Lightbox: strelkalar, Escape, mobil tugmalar
 - [ ] Mehmonlar kitobi: tabrik qo‘shish ishlaydi
 - [ ] “Ulashish” tugmasi havolani nusxalaydi
 - [ ] Ismlarda imlo xatosi yo‘q (mijoz bilan tasdiqlangan)
-- [ ] Yorug‘ uslublarda matn kontrasti yetarli (`tong`, `shaftoli`)
+- [ ] Yorug‘ uslublarda matn kontrasti yetarli (`tong`, `shaftoli`, `albom`)
 - [ ] 404 va `/v/preview` `noindex` ekanini tekshirish
 
 ## 5. Topshirish
@@ -54,6 +60,8 @@ Bitta vinetka uchun 30 daqiqalik jarayon. Tartibni buzmaslik muhim.
 - [ ] `https://vinetka.uz/v/<slug>` havolasi
 - [ ] QR kod (bosma vinetka yoki taklifnoma uchun PNG)
 - [ ] Mijozga qisqa yo‘riqnoma: havolani qanday ulashish, kim tahrirlay oladi
+- [ ] Har bir bitiruvchiga shaxsiy havola ro‘yxati (`/v/<slug>?b=<id>`)
+- [ ] Klassik vinetka JPG’i (chop etish uchun) alohida yuboriladi
 - [ ] To‘lov: qolgan 50%, chek
 - [ ] Tahrirlash uchun keyingi aloqa muddati (masalan, 14 kun bepul)
 - [ ] Ichki ro‘yxatga qo‘shish: maktab, sinf, tarif, sana, aloqa

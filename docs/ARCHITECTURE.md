@@ -168,7 +168,17 @@ create table orders (
 - [x] Konstruktor + avtosaqlash + JSON eksport
 - [x] Lightbox, video, tabriklar, ulashish, SEO
 
+### Bosqich 1.5 — interaktiv tajriba (bajarildi)
+- [x] 12 bob: qo‘ng‘iroq, doska, 3D albom (three.js), muhrlangan xat, sinf stoli
+  (qattiq jism fizikasi), ustozlar, qorong‘i xona, kino lenta, klassik vinetka
+  (A4 eksport), tilaklar devori, uchrashuv tablosi, qalpoq otish
+- [x] WebAudio sintez ovozlar, Lenis scroll, theme atmosferasi, Mundarija
+- [x] Chizilgan portret generatori, shaxsiy havolalar (`?b=`), .ics kalendar
+- [x] Reduced-motion va WebGL’siz zaxira variantlar
+- Fayllar xaritasi: `README.md` → “12 bob”; g‘oya: `docs/CONCEPT.md`
+
 ### Bosqich 2 — backend (1–2 hafta)
+- [ ] Tilaklar, “Rahmat” hisoblagichi va doskadagi imzolarni serverga yozish
 - [ ] Supabase sxema + RLS
 - [ ] R2 upload (imzolangan URL), thumbnail
 - [ ] `/v/[slug]` ni bazadan o‘qish (ISR, `revalidate`)

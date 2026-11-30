@@ -189,7 +189,7 @@ export function Chalkboard({ v }: { v: Vignette }) {
     if (!c) return;
     const fit = () => {
       const r = c.getBoundingClientRect();
-      const ctx = c.getContext("2d");
+      const ctx = c.getContext("2d", { willReadFrequently: true });
       if (!ctx) return;
       // keep what was drawn when the board resizes
       const prev = c.width ? ctx.getImageData(0, 0, c.width, c.height) : null;

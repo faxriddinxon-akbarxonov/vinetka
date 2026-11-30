@@ -1,4 +1,5 @@
 import { ClosingCta } from "@/components/site/ClosingCta";
+import { Experience } from "@/components/site/Experience";
 import { Faq } from "@/components/site/Faq";
 import { Features } from "@/components/site/Features";
 import { Footer } from "@/components/site/Footer";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <main>
         <Hero />
         <Marquee />
+        <Experience />
         <MemoryWall />
         <ThemeShowcase />
         <Features />
